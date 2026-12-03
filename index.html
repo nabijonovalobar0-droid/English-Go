@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Go - Oksana's Story</title>
+<script src="https://telegram.org"></script>
+<style>
+body{font-family:sans-serif;background:#f1f5f9;color:#1e293b;margin:0;padding:15px}
+.header{background:linear-gradient(135deg,#2563eb,#3b82f6);color:#fff;padding:20px;border-radius:16px;text-align:center;margin-bottom:15px}
+.header h1{margin:0 0 5px;font-size:22px}
+.header p{margin:0;font-size:13px;opacity:.9}
+.tabs{display:flex;gap:8px;margin-bottom:15px}
+.tab{flex:1;padding:10px;border:none;border-radius:10px;background:#cbd5e1;font-weight:700;cursor:pointer}
+.tab.active{background:#2563eb;color:#fff}
+.card{background:#fff;padding:16px;border-radius:14px;box-shadow:0 2px 6px rgba(0,0,0,.05);margin-bottom:15px}
+h2{color:#2563eb;font-size:18px;margin-top:0}
+h3{font-size:16px;margin-top:0}
+p{line-height:1.6;font-size:15px}
+.quote{background:#eff6ff;border-left:4px solid #2563eb;padding:10px;font-style:italic;color:#1e40af;margin:12px 0;border-radius:0 8px 8px 0}
+.vocab{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f1f5f9;font-size:14px}
+.word{font-weight:700;color:#1d4ed8}
+.opt{display:block;width:100%;text-align:left;padding:10px;margin:6px 0;border:1px solid #cbd5e1;border-radius:8px;background:#fff;font-size:14px;cursor:pointer}
+.correct{background:#d1fae5;border-color:#10b981;color:#065f46;font-weight:700}
+.wrong{background:#fee2e2;border-color:#ef4444;color:#991b1b}
+.hidden{display:none}
+.footer{text-align:center;font-size:12px;color:#64748b;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="header"><h1>📘 English Go Readers</h1><p>The Story of Oksana • Level A2</p></div>
+<div class="tabs">
+<button class="tab active" onclick="show(1)">Chapter 1</button>
+<button class="tab" onclick="show(2)">Chapter 2</button>
+<button class="tab" onclick="show(3)">Chapter 3</button>
+</div>
+<div id="c1" class="chap">
+<div class="card"><h2>Chapter 1: The Girl Who Loved English Letters</h2>
+<p>Once upon a time, there was a little girl named Oksana. When she was very young, her parents took her to different language courses. They wanted her to study two languages: Russian and English.</p>
+<p>Oksana did not want to learn Russian, because her heart belonged to English. She loved the English language very much! One summer, when she was still a little girl in kindergarten, she learned the English alphabet for the first time. Her first teacher was not a professional, and the lessons were very simple. However, Oksana's love for English never stopped growing.</p>
+<p>As she grew up, Oksana went to many different teachers to learn English. It was not easy. She faced many difficulties, and sometimes she felt like an unsuccessful student. She made mistakes and struggled, just like many students do today.</p>
+<p>Years later, Oksana became an English teacher herself. She always told this small, touching story to her students. She wanted them to believe in miracles.</p>
+<div class="quote">"Never stop trying, and never lose your interest. Even if you feel unsuccessful today, one day luck will smile at you too — because once upon a time, I was an unsuccessful student just like you."</div></div>
+<div class="card"><h3>🟢 New Words (Yangi so'zlar)</h3>
+<div class="vocab"><span class="word">Kindergarten</span><span>bog'cha</span></div>
+<div class="vocab"><span class="word">Alphabet</span><span>alifbo</span></div>
+<div class="vocab"><span class="word">Professional</span><span>malakali</span></div>
+<div class="vocab"><span class="word">Difficulty</span><span>qiyinchilik</span></div>
+<div class="vocab"><span class="word">Unsuccessful</span><span>muvaffaqiyatsiz</span></div>
+<div class="vocab"><span class="word">Miracle</span><span>mo'jiza</span></div>
+<div class="vocab"><span class="word">Luck</span><span>omad</span></div></div>
+<div class="card"><h3>🟡 Check Your Understanding</h3>
+<p><b>1. Which language did Oksana love more?</b></p>
+<button class="opt" onclick="ans(this,0)">Russian</button>
+<button class="opt" onclick="ans(this,1)">English</button>
+<p><b>2. When did Oksana learn the English alphabet?</b></p>
+<button class="opt" onclick="ans(this,1)">In kindergarten</button>
+<button class="opt" onclick="ans(this,0)">At university</button></div>
+</div>
+<div id="c2" class="chap hidden">
+<div class="card"><h2>Chapter 2: The Broken Dream and the Scariest Moment</h2>
+<p>At school, Oksana also loved her native language — Uzbek. There was a big school competition called "Battle of Knowledge". Oksana really wanted to join it. She chose the Uzbek language and started preparing for the competition with her Uzbek language teacher.</p>
+<p>She studied very hard and memorized almost everything from her books. However, the competition had both tests and handwriting tasks, and Oksana's handwriting was not very beautiful. Her teacher often blamed her for her bad handwriting. Because of this, Oksana started to feel that all her hard work was useless.</p>
+<div class="quote">"Sometimes, we can stop wanting the things we once loved the most," Oksana says when she tells her story.</div>
+<p>In that competition, she made many mistakes and only won 3rd place. Still, she did not want to give up. When she started the 6th grade, she memorized whole books and began the new school year with big plans and high hopes.</p>
+<p>Then, one day, something terrible happened. She accidentally heard another teacher talking. The teacher said that Oksana was not good at this subject, and that another classmate would go to the competition and get a high score instead of her. At that moment, Oksana felt heartbroken. It was the scariest moment of her young life...</p></div>
+<div class="card"><h3>🟢 New Words (Yangi so'zlar)</h3>
+<div class="vocab"><span class="word">Competition</span><span>musobaqa</span></div>
+<div class="vocab"><span class="word">Native language</span><span>ona tili</span></div>
+<div class="vocab"><span class="word">Memorize</span><span>yodlamoq</span></div>
+<div class="vocab"><span class="word">Handwriting</span><span>husnixat</span></div>
+<div class="vocab"><span class="word">Useless</span><span>foydasiz</span></div>
+<div class="vocab"><span class="word">Give up</span><span>taslim bo'lmoq</span></div>
+<div class="vocab"><span class="word">Heartbroken</span><span>dili og'rigan</span></div></div>
+<div class="card"><h3>🟡 Check Your Understanding</h3>
+<p><b>1. Which subject did Oksana choose?</b></p>
+<button class="opt" onclick="ans(this,0)">English</button>
+<button class="opt" onclick="ans(this,1)">Uzbek language</button>
+<p><b>2. Why did the teacher blame Oksana?</b></p>
+<button class="opt" onclick="ans(this,1)">For her bad handwriting</button>
+<button class="opt" onclick="ans(this,0)">For being late</button></div>
+</div>
+<div id="c3" class="chap hidden">
+<div class="card"><h2>Chapter 3: The Birth of English Go</h2>
+<p>That scary moment hurt Oksana deeply, but it also taught her an important lesson. She realized that she did not need anyone's permission to be great. She returned to her first true love — the English language — with even stronger energy and determination.</p>
+<p>Day after day, Oksana studied English. When she didn't understand something, she practiced more. When she felt tired, she remembered her childhood dream. Slowly, the girl who once felt like an unsuccessful student became confident, skilled, and full of knowledge.</p>
+<p>Later, Oksana decided to open her own learning center — English Go. She created it to be a place where no student would ever feel judged or hopeless. At English Go, every mistake is a step forward, and every student is encouraged to believe in themselves.</p>
+<div class="quote">"Keep going! Your miracle is waiting for you."</div></div>
+<div class="card"><h3>🟢 New Words (Yangi so'zlar)</h3>
+<div class="vocab"><span class="word">Realize</span><span>anglab yetmoq</span></div>
+<div class="vocab"><span class="word">Determination</span><span>qat'iyat</span></div>
+<div class="vocab"><span class="word">Confident</span><span>o'ziga ishongan</span></div>
+<div class="vocab"><span class="word">Encourage</span><span>ruhlantirmoq</span></div>
+<div class="vocab"><span class="word">Step forward</span><span>oldinga qadam</span></div></div>
+<div class="card"><h3>🟡 Check Your Understanding</h3>
+<p><b>1. What is the name of Oksana's center?</b></p>
+<button class="opt" onclick="ans(this,1)">English Go</button>
+<button class="opt" onclick="ans(this,0)">Battle of Knowledge</button></div>
+</div>
+<div class="footer">English Go Learning Center • Zafarobod District</div>
+<script>
+if(window.Telegram&&window.Telegram.WebApp){window.Telegram.WebApp.expand();}
+function show(n){document.querySelectorAll('.chap').forEach(e=>e.classList.add('hidden'));document.querySelectorAll('.tab').forEach(e=>e.classList.remove('active'));document.getElementById('c'+n).classList.remove('hidden');document.querySelectorAll('.tab')[n-1].classList.add('active');}
+function ans(b,ok){b.parentElement.querySelectorAll('.opt').forEach(x=>x.classList.remove('correct','wrong'));b.classList.add(ok?'correct':'wrong');}
+</script>
+</body>
+                                                           </html>
+                                                           
