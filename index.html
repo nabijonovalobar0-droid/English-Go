@@ -3,106 +3,171 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>English Go - Oksana's Story</title>
+<title>English Go - Beginner Tests</title>
 <script src="https://telegram.org"></script>
 <style>
-body{font-family:sans-serif;background:#f1f5f9;color:#1e293b;margin:0;padding:15px}
-.header{background:linear-gradient(135deg,#2563eb,#3b82f6);color:#fff;padding:20px;border-radius:16px;text-align:center;margin-bottom:15px}
-.header h1{margin:0 0 5px;font-size:22px}
-.header p{margin:0;font-size:13px;opacity:.9}
-.tabs{display:flex;gap:8px;margin-bottom:15px}
-.tab{flex:1;padding:10px;border:none;border-radius:10px;background:#cbd5e1;font-weight:700;cursor:pointer}
+body{font-family:sans-serif;background:#f0f4f8;color:#1e293b;margin:0;padding:15px}
+.header{background:linear-gradient(135deg,#2563eb,#3b82f6);color:#fff;padding:18px;border-radius:16px;text-align:center;margin-bottom:15px}
+.header h1{margin:0;font-size:20px}
+.tabs{display:flex;gap:6px;margin-bottom:15px}
+.tab{flex:1;padding:10px;border:none;border-radius:10px;background:#cbd5e1;font-weight:700;cursor:pointer;font-size:13px}
 .tab.active{background:#2563eb;color:#fff}
-.card{background:#fff;padding:16px;border-radius:14px;box-shadow:0 2px 6px rgba(0,0,0,.05);margin-bottom:15px}
+.card{background:#fff;padding:16px;border-radius:14px;box-shadow:0 2px 6px rgba(0,0,0,.06);margin-bottom:14px}
 h2{color:#2563eb;font-size:18px;margin-top:0}
-h3{font-size:16px;margin-top:0}
-p{line-height:1.6;font-size:15px}
-.quote{background:#eff6ff;border-left:4px solid #2563eb;padding:10px;font-style:italic;color:#1e40af;margin:12px 0;border-radius:0 8px 8px 0}
-.vocab{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f1f5f9;font-size:14px}
-.word{font-weight:700;color:#1d4ed8}
-.opt{display:block;width:100%;text-align:left;padding:10px;margin:6px 0;border:1px solid #cbd5e1;border-radius:8px;background:#fff;font-size:14px;cursor:pointer}
-.correct{background:#d1fae5;border-color:#10b981;color:#065f46;font-weight:700}
-.wrong{background:#fee2e2;border-color:#ef4444;color:#991b1b}
+p{line-height:1.5;font-size:15px}
+.quote{background:#eff6ff;border-left:4px solid #2563eb;padding:10px;font-style:italic;color:#1e40af;margin:10px 0}
+.opt{display:block;width:100%;text-align:left;padding:12px;margin:8px 0;border:1px solid #cbd5e1;border-radius:10px;background:#fff;font-size:15px;cursor:pointer}
+.correct{background:#d1fae5!important;border-color:#10b981!important;color:#065f46!important;font-weight:700}
+.wrong{background:#fee2e2!important;border-color:#ef4444!important;color:#991b1b!important}
 .hidden{display:none}
-.footer{text-align:center;font-size:12px;color:#64748b;margin-top:20px}
+#toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#1e293b;color:#fff;padding:14px 22px;border-radius:30px;font-size:18px;font-weight:700;box-shadow:0 8px 20px rgba(0,0,0,.25);z-index:999;display:none;text-align:center;min-width:250px}
+.score-box{background:#dbeafe;color:#1e40af;padding:10px;border-radius:10px;text-align:center;font-weight:700;margin-bottom:15px;position:sticky;top:10px;z-index:10}
 </style>
 </head>
 <body>
-<div class="header"><h1>📘 English Go Readers</h1><p>The Story of Oksana • Level A2</p></div>
+
+<div id="toast"></div>
+
+<div class="header">
+<h1>📘 English Go • Oksana & Tests</h1>
+</div>
+
 <div class="tabs">
-<button class="tab active" onclick="show(1)">Chapter 1</button>
-<button class="tab" onclick="show(2)">Chapter 2</button>
-<button class="tab" onclick="show(3)">Chapter 3</button>
+<button class="tab active" onclick="showTab('story')">📖 Story</button>
+<button class="tab" onclick="showTab('test')">🎯 50 Easy Tests</button>
 </div>
-<div id="c1" class="chap">
-<div class="card"><h2>Chapter 1: The Girl Who Loved English Letters</h2>
-<p>Once upon a time, there was a little girl named Oksana. When she was very young, her parents took her to different language courses. They wanted her to study two languages: Russian and English.</p>
-<p>Oksana did not want to learn Russian, because her heart belonged to English. She loved the English language very much! One summer, when she was still a little girl in kindergarten, she learned the English alphabet for the first time. Her first teacher was not a professional, and the lessons were very simple. However, Oksana's love for English never stopped growing.</p>
-<p>As she grew up, Oksana went to many different teachers to learn English. It was not easy. She faced many difficulties, and sometimes she felt like an unsuccessful student. She made mistakes and struggled, just like many students do today.</p>
-<p>Years later, Oksana became an English teacher herself. She always told this small, touching story to her students. She wanted them to believe in miracles.</p>
-<div class="quote">"Never stop trying, and never lose your interest. Even if you feel unsuccessful today, one day luck will smile at you too — because once upon a time, I was an unsuccessful student just like you."</div></div>
-<div class="card"><h3>🟢 New Words (Yangi so'zlar)</h3>
-<div class="vocab"><span class="word">Kindergarten</span><span>bog'cha</span></div>
-<div class="vocab"><span class="word">Alphabet</span><span>alifbo</span></div>
-<div class="vocab"><span class="word">Professional</span><span>malakali</span></div>
-<div class="vocab"><span class="word">Difficulty</span><span>qiyinchilik</span></div>
-<div class="vocab"><span class="word">Unsuccessful</span><span>muvaffaqiyatsiz</span></div>
-<div class="vocab"><span class="word">Miracle</span><span>mo'jiza</span></div>
-<div class="vocab"><span class="word">Luck</span><span>omad</span></div></div>
-<div class="card"><h3>🟡 Check Your Understanding</h3>
-<p><b>1. Which language did Oksana love more?</b></p>
-<button class="opt" onclick="ans(this,0)">Russian</button>
-<button class="opt" onclick="ans(this,1)">English</button>
-<p><b>2. When did Oksana learn the English alphabet?</b></p>
-<button class="opt" onclick="ans(this,1)">In kindergarten</button>
-<button class="opt" onclick="ans(this,0)">At university</button></div>
+
+<div id="story">
+<div class="card">
+<h2>Chapter 1: The Girl Who Loved English</h2>
+<p>Once upon a time, there was a little girl named Oksana. Her heart belonged to English. In kindergarten, she learned the English alphabet for the first time. Years later, she became an English teacher.</p>
+<div class="quote">"Never stop trying, and never lose your interest!"</div>
 </div>
-<div id="c2" class="chap hidden">
-<div class="card"><h2>Chapter 2: The Broken Dream and the Scariest Moment</h2>
-<p>At school, Oksana also loved her native language — Uzbek. There was a big school competition called "Battle of Knowledge". Oksana really wanted to join it. She chose the Uzbek language and started preparing for the competition with her Uzbek language teacher.</p>
-<p>She studied very hard and memorized almost everything from her books. However, the competition had both tests and handwriting tasks, and Oksana's handwriting was not very beautiful. Her teacher often blamed her for her bad handwriting. Because of this, Oksana started to feel that all her hard work was useless.</p>
-<div class="quote">"Sometimes, we can stop wanting the things we once loved the most," Oksana says when she tells her story.</div>
-<p>In that competition, she made many mistakes and only won 3rd place. Still, she did not want to give up. When she started the 6th grade, she memorized whole books and began the new school year with big plans and high hopes.</p>
-<p>Then, one day, something terrible happened. She accidentally heard another teacher talking. The teacher said that Oksana was not good at this subject, and that another classmate would go to the competition and get a high score instead of her. At that moment, Oksana felt heartbroken. It was the scariest moment of her young life...</p></div>
-<div class="card"><h3>🟢 New Words (Yangi so'zlar)</h3>
-<div class="vocab"><span class="word">Competition</span><span>musobaqa</span></div>
-<div class="vocab"><span class="word">Native language</span><span>ona tili</span></div>
-<div class="vocab"><span class="word">Memorize</span><span>yodlamoq</span></div>
-<div class="vocab"><span class="word">Handwriting</span><span>husnixat</span></div>
-<div class="vocab"><span class="word">Useless</span><span>foydasiz</span></div>
-<div class="vocab"><span class="word">Give up</span><span>taslim bo'lmoq</span></div>
-<div class="vocab"><span class="word">Heartbroken</span><span>dili og'rigan</span></div></div>
-<div class="card"><h3>🟡 Check Your Understanding</h3>
-<p><b>1. Which subject did Oksana choose?</b></p>
-<button class="opt" onclick="ans(this,0)">English</button>
-<button class="opt" onclick="ans(this,1)">Uzbek language</button>
-<p><b>2. Why did the teacher blame Oksana?</b></p>
-<button class="opt" onclick="ans(this,1)">For her bad handwriting</button>
-<button class="opt" onclick="ans(this,0)">For being late</button></div>
+<div class="card">
+<h2>Chapter 2: The Scariest Moment</h2>
+<p>At school, Oksana joined the "Battle of Knowledge" competition in Uzbek. Her teacher blamed her for bad handwriting, and she won 3rd place. Later, another teacher said Oksana wasn't good enough. She felt heartbroken, but she did not give up.</p>
 </div>
-<div id="c3" class="chap hidden">
-<div class="card"><h2>Chapter 3: The Birth of English Go</h2>
-<p>That scary moment hurt Oksana deeply, but it also taught her an important lesson. She realized that she did not need anyone's permission to be great. She returned to her first true love — the English language — with even stronger energy and determination.</p>
-<p>Day after day, Oksana studied English. When she didn't understand something, she practiced more. When she felt tired, she remembered her childhood dream. Slowly, the girl who once felt like an unsuccessful student became confident, skilled, and full of knowledge.</p>
-<p>Later, Oksana decided to open her own learning center — English Go. She created it to be a place where no student would ever feel judged or hopeless. At English Go, every mistake is a step forward, and every student is encouraged to believe in themselves.</p>
-<div class="quote">"Keep going! Your miracle is waiting for you."</div></div>
-<div class="card"><h3>🟢 New Words (Yangi so'zlar)</h3>
-<div class="vocab"><span class="word">Realize</span><span>anglab yetmoq</span></div>
-<div class="vocab"><span class="word">Determination</span><span>qat'iyat</span></div>
-<div class="vocab"><span class="word">Confident</span><span>o'ziga ishongan</span></div>
-<div class="vocab"><span class="word">Encourage</span><span>ruhlantirmoq</span></div>
-<div class="vocab"><span class="word">Step forward</span><span>oldinga qadam</span></div></div>
-<div class="card"><h3>🟡 Check Your Understanding</h3>
-<p><b>1. What is the name of Oksana's center?</b></p>
-<button class="opt" onclick="ans(this,1)">English Go</button>
-<button class="opt" onclick="ans(this,0)">Battle of Knowledge</button></div>
+<div class="card">
+<h2>Chapter 3: The Birth of English Go</h2>
+<p>Oksana returned to English with strong determination. She studied every day and finally opened her own learning center — <b>English Go</b>, where every student is encouraged to believe in themselves.</p>
+<div class="quote">"Keep going! Your miracle is waiting for you."</div>
 </div>
-<div class="footer">English Go Learning Center • Zafarobod District</div>
+</div>
+
+<div id="test" class="hidden">
+<div class="score-box">Score: <span id="sc">0</span> / 50</div>
+<div id="quiz-container"></div>
+</div>
+
 <script>
 if(window.Telegram&&window.Telegram.WebApp){window.Telegram.WebApp.expand();}
-function show(n){document.querySelectorAll('.chap').forEach(e=>e.classList.add('hidden'));document.querySelectorAll('.tab').forEach(e=>e.classList.remove('active'));document.getElementById('c'+n).classList.remove('hidden');document.querySelectorAll('.tab')[n-1].classList.add('active');}
-function ans(b,ok){b.parentElement.querySelectorAll('.opt').forEach(x=>x.classList.remove('correct','wrong'));b.classList.add(ok?'correct':'wrong');}
+
+const questions = [
+["1. I ___ a student.", ["is","am","are"], 1],
+["2. She ___ my sister.", ["am","are","is"], 2],
+["3. They ___ happy.", ["is","are","am"], 1],
+["4. It is ___ apple.", ["a","an","two"], 1],
+["5. This is ___ book.", ["an","a","are"], 1],
+["6. What is ___ name?", ["you","your","he"], 1],
+["7. ___ are you from?", ["What","Where","Who"], 1],
+["8. How old ___ you?", ["am","is","are"], 2],
+["9. He ___ 10 years old.", ["is","are","am"], 0],
+["10. We ___ English.", ["likes","like","liking"], 1],
+["11. She ___ tea every morning.", ["drink","drinks","drinking"], 1],
+["12. Do you ___ football?", ["plays","playing","play"], 2],
+["13. I ___ have a car.", ["don't","doesn't","isn't"], 0],
+["14. He ___ like milk.", ["don't","doesn't","aren't"], 1],
+["15. One cat, two ___.", ["cat","cats","cates"], 1],
+["16. One dog, three ___.", ["dogs","dog","doges"], 0],
+["17. One child, two ___.", ["childs","children","child"], 1],
+["18. One man, two ___.", ["mans","men","man"], 1],
+["19. The pen is ___ the table.", ["on","in","at"], 0],
+["20. I live ___ Uzbekistan.", ["on","at","in"], 2],
+["21. I wake up ___ 7 o'clock.", ["in","on","at"], 2],
+["22. My birthday is ___ May.", ["in","on","at"], 0],
+["23. There ___ a book here.", ["are","is","am"], 1],
+["24. There ___ two pens here.", ["is","am","are"], 2],
+["25. ___ is that boy? He is Ali.", ["What","Who","Where"], 1],
+["26. Birds ___ fly.", ["can","are","is"], 0],
+["27. Fish ___ swim.", ["is","can","does"], 1],
+["28. I am hungry. I want to ___.", ["sleep","eat","drink"], 1],
+["29. I am thirsty. Give me ___.", ["bread","water","book"], 1],
+["30. What color is the sun?", ["Blue","Yellow","Black"], 1],
+["31. What color is grass?", ["Green","Red","White"], 0],
+["32. Opposite of 'big' is ___.", ["tall","small","long"], 1],
+["33. Opposite of 'hot' is ___.", ["cold","warm","good"], 0],
+["34. Opposite of 'happy' is ___.", ["sad","nice","fast"], 0],
+["35. Opposite of 'good' is ___.", ["big","bad","new"], 1],
+["36. Monday, Tuesday, ___.", ["Friday","Wednesday","Sunday"], 1],
+["37. Saturday, ___.", ["Monday","Sunday","Friday"], 1],
+["38. January, February, ___.", ["March","April","May"], 0],
+["39. 5 + 5 = ___", ["nine","ten","eleven"], 1],
+["40. 10 + 10 = ___", ["twelve","twenty","thirty"], 1],
+["41. My father's wife is my ___.", ["sister","mother","aunt"], 1],
+["42. My mother's husband is my ___.", ["brother","father","uncle"], 1],
+["43. I ___ reading now.", ["is","am","are"], 1],
+["44. She ___ sleeping now.", ["is","am","are"], 0],
+["45. They ___ playing now.", ["is","am","are"], 2],
+["46. Yesterday I ___ at home.", ["am","was","were"], 1],
+["47. We ___ at school yesterday.", ["was","were","is"], 1],
+["48. Oksana is a teacher. ___ is kind.", ["He","It","She"], 2],
+["49. Ali is a boy. ___ is smart.", ["She","He","We"], 1],
+["50. 'Salom' in English is ___.", ["Bye","Hello","Thanks"], 1]
+];
+
+const goodStickers = ["😍 Awesome!", "😘 Great job!", "🥳 Brilliant!", "🤑 Super star!"];
+const badStickers = ["😭 Oh no!", "😩 Wrong!", "💔 Oops, try next!", "🫣 Incorrect!", "😓 Keep trying!"];
+let score = 0;
+
+const container = document.getElementById('quiz-container');
+questions.forEach((q, idx) => {
+  let div = document.createElement('div');
+  div.className = 'card';
+  let html = `<p><b>${q[0]}</b></p>`;
+  q[1].forEach((opt, i) => {
+    html += `<button class="opt" onclick="check(this, ${idx}, ${i})">${opt}</button>`;
+  });
+  div.innerHTML = html;
+  container.appendChild(div);
+});
+
+function showToast(msg, isGood) {
+  const t = document.getElementById('toast');
+  t.innerText = msg;
+  t.style.background = isGood ? '#059669' : '#dc2626';
+  t.style.display = 'block';
+  clearTimeout(window.tTimer);
+  window.tTimer = setTimeout(() => { t.style.display = 'none'; }, 1800);
+}
+
+function check(btn, qIdx, optIdx) {
+  const parent = btn.parentElement;
+  if (parent.dataset.answered) return;
+  parent.dataset.answered = "true";
+  const correctIdx = questions[qIdx][2];
+  const buttons = parent.querySelectorAll('.opt');
+  
+  if (optIdx === correctIdx) {
+    btn.classList.add('correct');
+    score++;
+    document.getElementById('sc').innerText = score;
+    const msg = goodStickers[Math.floor(Math.random() * goodStickers.length)];
+    showToast(msg, true);
+  } else {
+    btn.classList.add('wrong');
+    buttons[correctIdx].classList.add('correct');
+    const msg = badStickers[Math.floor(Math.random() * badStickers.length)];
+    showToast(msg, false);
+  }
+}
+
+function showTab(id) {
+  document.getElementById('story').classList.add('hidden');
+  document.getElementById('test').classList.add('hidden');
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.remove('hidden');
+  event.target.classList.add('active');
+}
 </script>
 </body>
-                                                           </html>
-                                                           
+</html>
