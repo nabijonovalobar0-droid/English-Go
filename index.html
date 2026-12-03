@@ -3,64 +3,145 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>English Go - Beginner Tests</title>
-<script src="https://telegram.org"></script>
+<title>English Go - App</title>
 <style>
 body{font-family:sans-serif;background:#f0f4f8;color:#1e293b;margin:0;padding:15px}
-.header{background:linear-gradient(135deg,#2563eb,#3b82f6);color:#fff;padding:18px;border-radius:16px;text-align:center;margin-bottom:15px}
+.header{background:linear-gradient(135deg,#2563eb,#3b82f6);color:#fff;padding:16px;border-radius:16px;text-align:center;margin-bottom:15px}
 .header h1{margin:0;font-size:20px}
+.user-badge{background:rgba(255,255,255,0.2);display:inline-block;padding:4px 12px;border-radius:20px;font-size:13px;margin-top:8px}
 .tabs{display:flex;gap:6px;margin-bottom:15px}
 .tab{flex:1;padding:10px;border:none;border-radius:10px;background:#cbd5e1;font-weight:700;cursor:pointer;font-size:13px}
 .tab.active{background:#2563eb;color:#fff}
 .card{background:#fff;padding:16px;border-radius:14px;box-shadow:0 2px 6px rgba(0,0,0,.06);margin-bottom:14px}
-h2{color:#2563eb;font-size:18px;margin-top:0}
+h2{color:#2563eb;font-size:18px;margin-top:0;display:flex;justify-content:space-between;align-items:center}
 p{line-height:1.5;font-size:15px}
 .quote{background:#eff6ff;border-left:4px solid #2563eb;padding:10px;font-style:italic;color:#1e40af;margin:10px 0}
 .opt{display:block;width:100%;text-align:left;padding:12px;margin:8px 0;border:1px solid #cbd5e1;border-radius:10px;background:#fff;font-size:15px;cursor:pointer}
 .correct{background:#d1fae5!important;border-color:#10b981!important;color:#065f46!important;font-weight:700}
 .wrong{background:#fee2e2!important;border-color:#ef4444!important;color:#991b1b!important}
-.hidden{display:none}
+.hidden{display:none!important}
 #toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#1e293b;color:#fff;padding:14px 22px;border-radius:30px;font-size:18px;font-weight:700;box-shadow:0 8px 20px rgba(0,0,0,.25);z-index:999;display:none;text-align:center;min-width:250px}
 .score-box{background:#dbeafe;color:#1e40af;padding:10px;border-radius:10px;text-align:center;font-weight:700;margin-bottom:15px;position:sticky;top:10px;z-index:10}
+.reg-box{max-width:400px;margin:40px auto;background:#fff;padding:24px;border-radius:20px;box-shadow:0 10px 25px rgba(0,0,0,.1);text-align:center}
+.reg-input{width:100%;box-sizing:border-box;padding:12px;margin:8px 0;border:1px solid #cbd5e1;border-radius:10px;font-size:15px}
+.reg-btn{width:100%;padding:14px;background:#2563eb;color:#fff;border:none;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;margin-top:10px}
+.speak-btn{background:#eff6ff;border:1px solid #bfdbfe;color:#2563eb;border-radius:8px;padding:4px 8px;cursor:pointer;font-size:14px}
+.q-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
 </style>
 </head>
 <body>
 
 <div id="toast"></div>
 
+<div id="reg-screen" class="reg-box">
+<h2 style="justify-content:center;font-size:22px">📘 Welcome to English Go!</h2>
+<p style="color:#64748b;font-size:14px">Please register to start learning and taking tests.</p>
+<input type="text" id="inp-name" class="reg-input" placeholder="Your Full Name (e.g. Ali Valiyev)">
+<input type="text" id="inp-user" class="reg-input" placeholder="Username (e.g. @ali_uz)">
+<button class="reg-btn" onclick="registerUser()">Start Learning 🚀</button>
+</div>
+
+<div id="main-app" class="hidden">
 <div class="header">
 <h1>📘 English Go • Oksana & Tests</h1>
+<div class="user-badge" id="user-display">👤 Student</div>
 </div>
 
 <div class="tabs">
-<button class="tab active" onclick="showTab('story')">📖 Story</button>
-<button class="tab" onclick="showTab('test')">🎯 50 Easy Tests</button>
+<button class="tab active" onclick="showTab('story', this)">📖 Story</button>
+<button class="tab" onclick="showTab('test', this)">🎯 50 Easy Tests</button>
 </div>
 
 <div id="story">
 <div class="card">
-<h2>Chapter 1: The Girl Who Loved English</h2>
+<h2>Chapter 1: Oksana <button class="speak-btn" onclick="speak('Once upon a time, there was a little girl named Oksana. Her heart belonged to English. In kindergarten, she learned the English alphabet for the first time. Years later, she became an English teacher.')">🔊 Listen</button></h2>
 <p>Once upon a time, there was a little girl named Oksana. Her heart belonged to English. In kindergarten, she learned the English alphabet for the first time. Years later, she became an English teacher.</p>
 <div class="quote">"Never stop trying, and never lose your interest!"</div>
 </div>
 <div class="card">
-<h2>Chapter 2: The Scariest Moment</h2>
+<h2>Chapter 2: Scariest Moment <button class="speak-btn" onclick="speak('At school, Oksana joined the Battle of Knowledge competition in Uzbek. Her teacher blamed her for bad handwriting, and she won third place. Later, another teacher said Oksana was not good enough. She felt heartbroken, but she did not give up.')">🔊 Listen</button></h2>
 <p>At school, Oksana joined the "Battle of Knowledge" competition in Uzbek. Her teacher blamed her for bad handwriting, and she won 3rd place. Later, another teacher said Oksana wasn't good enough. She felt heartbroken, but she did not give up.</p>
 </div>
 <div class="card">
-<h2>Chapter 3: The Birth of English Go</h2>
+<h2>Chapter 3: English Go <button class="speak-btn" onclick="speak('Oksana returned to English with strong determination. She studied every day and finally opened her own learning center, English Go, where every student is encouraged to believe in themselves.')">🔊 Listen</button></h2>
 <p>Oksana returned to English with strong determination. She studied every day and finally opened her own learning center — <b>English Go</b>, where every student is encouraged to believe in themselves.</p>
 <div class="quote">"Keep going! Your miracle is waiting for you."</div>
 </div>
 </div>
 
 <div id="test" class="hidden">
-<div class="score-box">Score: <span id="sc">0</span> / 50</div>
+<div class="score-box">👤 <span id="sc-name">Student</span> | Score: <span id="sc">0</span> / 50</div>
 <div id="quiz-container"></div>
+</div>
 </div>
 
 <script>
-if(window.Telegram&&window.Telegram.WebApp){window.Telegram.WebApp.expand();}
+window.onload = function() {
+  const savedName = localStorage.getItem('eg_name');
+  const savedUser = localStorage.getItem('eg_user');
+  if (savedName && savedUser) {
+    openApp(savedName, savedUser);
+  }
+};
+
+function registerUser() {
+  const name = document.getElementById('inp-name').value.trim();
+  let user = document.getElementById('inp-user').value.trim();
+  if (!name || !user) {
+    alert("Please enter both your Name and Username!");
+    return;
+  }
+  if (!user.startsWith('@')) user = '@' + user;
+  localStorage.setItem('eg_name', name);
+  localStorage.setItem('eg_user', user);
+  playSound(true);
+  openApp(name, user);
+}
+
+function openApp(name, user) {
+  document.getElementById('reg-screen').classList.add('hidden');
+  document.getElementById('main-app').classList.remove('hidden');
+  document.getElementById('user-display').innerText = `👤 ${name} (${user})`;
+  document.getElementById('sc-name').innerText = name;
+}
+
+function playSound(isCorrect) {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    if (isCorrect) {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+      osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.1);
+      osc.frequency.setValueAtTime(783.99, ctx.currentTime + 0.2);
+      gain.gain.setValueAtTime(0.3, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.4);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.4);
+    } else {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(220, ctx.currentTime);
+      osc.frequency.linearRampToValueAtTime(140, ctx.currentTime + 0.3);
+      gain.gain.setValueAtTime(0.25, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.35);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.35);
+    }
+  } catch(e) {}
+}
+
+function speak(text) {
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const msg = new SpeechSynthesisUtterance(text.replace(/___/g, 'blank'));
+    msg.lang = 'en-US';
+    msg.rate = 0.9;
+    window.speechSynthesis.speak(msg);
+  }
+}
 
 const questions = [
 ["1. I ___ a student.", ["is","am","are"], 1],
@@ -123,7 +204,8 @@ const container = document.getElementById('quiz-container');
 questions.forEach((q, idx) => {
   let div = document.createElement('div');
   div.className = 'card';
-  let html = `<p><b>${q[0]}</b></p>`;
+  let safeQ = q[0].replace(/'/g, "\'");
+  let html = `<div class="q-head"><b>${q[0]}</b><button class="speak-btn" onclick="speak('${safeQ}')">🔊</button></div>`;
   q[1].forEach((opt, i) => {
     html += `<button class="opt" onclick="check(this, ${idx}, ${i})">${opt}</button>`;
   });
@@ -151,22 +233,24 @@ function check(btn, qIdx, optIdx) {
     btn.classList.add('correct');
     score++;
     document.getElementById('sc').innerText = score;
+    playSound(true);
     const msg = goodStickers[Math.floor(Math.random() * goodStickers.length)];
     showToast(msg, true);
   } else {
     btn.classList.add('wrong');
     buttons[correctIdx].classList.add('correct');
+    playSound(false);
     const msg = badStickers[Math.floor(Math.random() * badStickers.length)];
     showToast(msg, false);
   }
 }
 
-function showTab(id) {
+function showTab(id, btn) {
   document.getElementById('story').classList.add('hidden');
   document.getElementById('test').classList.add('hidden');
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
   document.getElementById(id).classList.remove('hidden');
-  event.target.classList.add('active');
+  btn.classList.add('active');
 }
 </script>
 </body>
